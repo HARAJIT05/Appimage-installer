@@ -1,0 +1,4 @@
+# AppInstaller Python dependencies
+# PyGObject is usually installed via system packages (see README / install.sh)
+# pip install -r requirements.txt  is only needed if PyGObject is NOT system-installed
+PyGObject>=3.44.0
