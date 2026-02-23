@@ -55,7 +55,6 @@ appinstaller/
 ├── appicon/
 │   ├── appinstaller.svg       # Source icon (blue rounded box + down arrow)
 │   └── appinstaller-*.png     # Rasterised at 16,24,32,48,64,96,128,256,512 px
-├── make_icon.py               # Regenerates appicon/ from SVG using ImageMagick
 ├── install.sh                 # System dependency installer (apt/dnf/pacman/zypper)
 ├── appinstaller.desktop       # XDG desktop entry template (Exec= is a template path)
 ├── requirements.txt           # PyGObject (usually installed via system packages)
@@ -179,12 +178,6 @@ python3 main.py
 appinstaller
 ```
 
-## Regenerating icons
-
-```bash
-python3 make_icon.py   # requires ImageMagick (convert)
-```
-
 ## Installing system dependencies
 
 ```bash
@@ -195,6 +188,5 @@ bash install.sh        # auto-detects apt / dnf / pacman / zypper
 
 ## Git history
 
-- `main` branch, single initial commit `399a21a`
-- Commit message: `feat: initial release of AppInstaller v1.0.0`
-- 17 tracked files, 1972 lines of code
+- `main` branch, initial commit `399a21a`, context commit `dbd05ca`
+- 16 tracked files

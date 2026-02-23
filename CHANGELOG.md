@@ -19,6 +19,5 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Background worker threads for installs; progress spinner keeps UI responsive
 - JSON app registry at `~/.local/share/appinstaller/registry.json`
 - Desktop integration helpers: `.desktop` file writer, icon installer, `update-desktop-database` refresh
-- SVG application icon + PNG rasters at 16, 24, 32, 48, 64, 96, 128, 256, 512 px
-- `make_icon.py` for regenerating icons from SVG source
+- SVG application icon + PNG rasters at 16, 24, 32, 48, 64, 96, 128, 256, 512 px in `appicon/`
 - `install.sh` dependency installer for apt / dnf / pacman / zypper

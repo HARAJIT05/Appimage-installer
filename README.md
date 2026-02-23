@@ -136,7 +136,6 @@ appinstaller/
 ├── appicon/
 │   ├── appinstaller.svg       # Source SVG icon
 │   └── appinstaller-*.png     # Rasterised PNG icons (16 – 512 px)
-├── make_icon.py               # Icon generation script (SVG → PNG)
 ├── install.sh                 # Dependency installer (apt/dnf/pacman/zypper)
 ├── appinstaller.desktop       # XDG desktop entry template
 └── requirements.txt           # Python package list (PyGObject)
@@ -158,14 +157,6 @@ When a file is dropped, AppInstaller reads `X-AppImage-Name` (or `Name`) from th
 
 ### App registry
 All managed apps are tracked in `~/.local/share/appinstaller/registry.json`. This powers the installed apps list and update detection.
-
-## Regenerating the icon
-
-```bash
-python3 make_icon.py
-```
-
-Requires ImageMagick (`convert`). Outputs SVG + PNG sizes into `appicon/`.
 
 ## License
 
