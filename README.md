@@ -19,7 +19,8 @@
 - **Update detection** — dropping a newer version of an already-installed app triggers an update dialog instead of a duplicate install
 - **Installed apps list** — shows icon, name, version, and install date for every app managed by AppInstaller
 - **Remove button** — uninstalls an app, its desktop entry, and icon in one click
-- **Desktop integration** — installed apps appear in your application launcher (GNOME, KDE, etc.) immediately
+- **Desktop integration** — installed apps appear in your application launcher (GNOME, KDE, etc.) immediately, with their correct icon
+- **XDG icon theme support** — icons are installed into `~/.local/share/icons/hicolor/` at every available size; the desktop entry uses a bare theme name so DEs resolve the icon correctly
 - **Background installs** — extraction and copying run in a worker thread; the UI stays responsive with a progress spinner
 
 ## Screenshots
@@ -146,17 +147,20 @@ appinstaller/
 ### AppImage install
 1. File is copied to `~/Applications/`
 2. Execute bit is set (`chmod +x`)
-3. `--appimage-extract-desktop-integration` extracts the embedded `.desktop` and icon into a temp dir
-4. The `.desktop` `Exec=` is patched to point to the installed path
-5. Icon is copied to `~/.local/share/icons/`
-6. `.desktop` is written to `~/.local/share/applications/`
-7. `update-desktop-database` refreshes the launcher
+3. `--appimage-extract-desktop-integration` extracts the embedded `.desktop` and icons into a temp dir
+4. Icons are collected from two locations inside the AppImage (in priority order):
+   - `squashfs-root/usr/share/icons/hicolor/<size>/apps/` — all sizes present
+   - `squashfs-root/*.png` / `*.svg` / `*.xpm` — root-level fallback for older AppImages
+5. Every found icon is installed into `~/.local/share/icons/hicolor/<size>x<size>/apps/<name>.<ext>` (SVGs go to `scalable/apps/`)
+6. The `.desktop` `Exec=` is patched to point to the installed binary; `Icon=` is set to the bare theme name (e.g. `myapp`) rather than an absolute path
+7. `.desktop` is written to `~/.local/share/applications/`
+8. `update-desktop-database` and `gtk-update-icon-cache` refresh the launcher and icon caches
 
 ### Update detection
 When a file is dropped, AppInstaller reads `X-AppImage-Name` (or `Name`) from the embedded `.desktop` and checks the registry. If a match is found, an **Update** dialog appears instead of a fresh install dialog.
 
 ### App registry
-All managed apps are tracked in `~/.local/share/appinstaller/registry.json`. This powers the installed apps list and update detection.
+All managed apps are tracked in `~/.local/share/appinstaller/registry.json`. Each entry stores the app name, version, executable path, `.desktop` path, a representative icon path (`icon_path`), and the full list of all installed icon paths (`icon_paths`). This powers the installed apps list, update detection, and complete cleanup on removal.
 
 ## License
 

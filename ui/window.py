@@ -562,7 +562,8 @@ class AppInstallerWindow(Gtk.ApplicationWindow):
                 self._show_error(f"Could not remove application file:\n{e}")
                 return
 
-        desktop_integration.remove_desktop_entry(desktop_path, icon_path)
+        icon_paths = entry.get("icon_paths") or ([icon_path] if icon_path else [])
+        desktop_integration.remove_desktop_entry(desktop_path, icon_path, icon_paths)
         app_registry.unregister(entry.get("name", ""))
         self._set_status(f"{entry.get('name', 'App')} removed.")
         self._refresh_app_list()

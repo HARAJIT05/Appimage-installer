@@ -82,14 +82,14 @@ def install(
         os.path.join(extract_dir, "**", "*.desktop"), recursive=True
     )
     if desktop_files:
-        desktop_dest, icon_dest = desktop_integration.install_desktop_entry(
+        desktop_dest, icon_dest, all_icon_paths = desktop_integration.install_desktop_entry(
             desktop_src=desktop_files[0],
             exec_path=exec_path or extract_dir,
             icon_src=icon_src,
             app_name=app_name,
         )
     else:
-        desktop_dest, icon_dest = desktop_integration.generate_desktop_entry(
+        desktop_dest, icon_dest, all_icon_paths = desktop_integration.generate_desktop_entry(
             name=app_name,
             exec_path=exec_path or extract_dir,
             icon_src=icon_src,
@@ -101,6 +101,7 @@ def install(
         exec_path=exec_path or extract_dir,
         desktop_path=desktop_dest,
         icon_path=icon_dest,
+        icon_paths=all_icon_paths,
         version=None,
         file_type="tarball",
     )
@@ -112,6 +113,7 @@ def install(
         "exec_path": exec_path or extract_dir,
         "desktop_path": desktop_dest,
         "icon_path": icon_dest or "",
+        "icon_paths": all_icon_paths,
     }
 
 

@@ -35,6 +35,7 @@ def register(
     icon_path: Optional[str],
     version: Optional[str],
     file_type: str,
+    icon_paths: Optional[list[str]] = None,
 ):
     """Add or update a registry entry."""
     data = _load()
@@ -43,7 +44,10 @@ def register(
         "name": name,
         "exec_path": exec_path,
         "desktop_path": desktop_path,
+        # icon_path: representative single icon (kept for backward compat)
         "icon_path": icon_path or "",
+        # icon_paths: all installed icon files across hicolor size dirs
+        "icon_paths": icon_paths or ([icon_path] if icon_path else []),
         "version": version or "",
         "file_type": file_type,
         "installed_at": datetime.now().isoformat(timespec="seconds"),

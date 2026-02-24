@@ -1,9 +1,3 @@
-# AppInstaller — Project Context
-
-This file exists to give any AI assistant (or new contributor) full working context
-about the project without needing to read every source file.
-
----
 
 ## What this project is
 
