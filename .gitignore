@@ -32,3 +32,6 @@ appinstaller.desktop
 
 # Registry data (user-specific, generated at runtime)
 *.json
+
+# Internal AI context file — not for public repo
+context.md

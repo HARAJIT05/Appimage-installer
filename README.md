@@ -18,6 +18,7 @@
 - **Confirmation dialog** before every install — shows app name, version, and file type
 - **Update detection** — dropping a newer version of an already-installed app triggers an update dialog instead of a duplicate install
 - **Installed apps list** — shows icon, name, version, and install date for every app managed by AppInstaller
+- **Search** — filter installed apps live by name, version, or file type; press Escape to clear
 - **Remove button** — uninstalls an app, its desktop entry, and icon in one click
 - **Desktop integration** — installed apps appear in your application launcher (GNOME, KDE, etc.) immediately, with their correct icon
 - **XDG icon theme support** — icons are installed into `~/.local/share/icons/hicolor/` at every available size; the desktop entry uses a bare theme name so DEs resolve the icon correctly
@@ -38,6 +39,7 @@
 │  └────────────────────────────────────────────┘  │
 │                                                  │
 │  Installed Apps                      [Refresh]   │
+│  🔍 Search installed apps…                       │
 │  ┌────────────────────────────────────────────┐  │
 │  │ [icon] Krita          v5.2  · installed …  │  │
 │  │                                  [Remove]  │  │

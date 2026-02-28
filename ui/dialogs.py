@@ -179,16 +179,73 @@ class ProgressDialog(Gtk.Dialog):
 # Error Dialog
 # ---------------------------------------------------------------------------
 
-class ErrorDialog(Gtk.MessageDialog):
+class ErrorDialog(Gtk.Dialog):
     def __init__(self, parent, message: str):
-        super().__init__(
-            transient_for=parent,
-            modal=True,
-            message_type=Gtk.MessageType.ERROR,
-            buttons=Gtk.ButtonsType.OK,
-            text="An error occurred",
+        super().__init__(title="Error", transient_for=parent, modal=True)
+        self.set_default_size(400, -1)
+        self.add_button("OK", Gtk.ResponseType.OK)
+
+        box = self.get_content_area()
+        box.set_spacing(12)
+        box.set_margin_top(20)
+        box.set_margin_bottom(20)
+        box.set_margin_start(24)
+        box.set_margin_end(24)
+
+        icon_label = Gtk.Label()
+        icon_label.set_markup('<span font="32">⚠</span>')
+        box.append(icon_label)
+
+        title_label = Gtk.Label()
+        title_label.set_markup("<b>An error occurred</b>")
+        title_label.set_xalign(0.5)
+        box.append(title_label)
+
+        msg_label = Gtk.Label(label=message)
+        msg_label.set_wrap(True)
+        msg_label.set_xalign(0.5)
+        msg_label.add_css_class("dim-label")
+        box.append(msg_label)
+
+
+# ---------------------------------------------------------------------------
+# Confirm Remove Dialog
+# ---------------------------------------------------------------------------
+
+class ConfirmRemoveDialog(Gtk.Dialog):
+    """Ask the user to confirm removal of an installed app."""
+
+    def __init__(self, parent, name: str):
+        super().__init__(title="Remove Application", transient_for=parent, modal=True)
+        self.set_default_size(420, -1)
+        self.add_button("Cancel", Gtk.ResponseType.CANCEL)
+        remove_btn = self.add_button("Remove", Gtk.ResponseType.OK)
+        remove_btn.add_css_class("destructive-action")
+
+        box = self.get_content_area()
+        box.set_spacing(12)
+        box.set_margin_top(20)
+        box.set_margin_bottom(20)
+        box.set_margin_start(24)
+        box.set_margin_end(24)
+
+        icon_label = Gtk.Label()
+        icon_label.set_markup('<span font="32">🗑</span>')
+        box.append(icon_label)
+
+        title_label = Gtk.Label()
+        title_label.set_markup(
+            f"<b><big>Remove {GLib.markup_escape_text(name or 'this app')}?</big></b>"
         )
-        self.format_secondary_text(message)
+        title_label.set_wrap(True)
+        title_label.set_xalign(0.5)
+        box.append(title_label)
+
+        note = Gtk.Label(label="This will remove the application file, desktop entry, and icon.")
+        note.set_wrap(True)
+        note.set_xalign(0.5)
+        note.add_css_class("dim-label")
+        box.append(note)
 
 
 # ---------------------------------------------------------------------------

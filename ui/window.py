@@ -28,6 +28,7 @@ import app_registry
 from ui.dialogs import (
     ConfirmInstallDialog,
     ConfirmUpdateDialog,
+    ConfirmRemoveDialog,
     ProgressDialog,
     ErrorDialog,
     NamePromptDialog,
@@ -217,6 +218,9 @@ class AppInstallerWindow(Gtk.ApplicationWindow):
         sep.set_margin_bottom(16)
         root.append(sep)
 
+        # Search state
+        self._search_query = ""
+
         # Installed apps section header
         apps_header = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=0)
         apps_header.set_margin_bottom(8)
@@ -230,6 +234,14 @@ class AppInstallerWindow(Gtk.ApplicationWindow):
         refresh_btn.connect("clicked", lambda _: self._refresh_app_list())
         apps_header.append(refresh_btn)
         root.append(apps_header)
+
+        # Search entry
+        self._search_entry = Gtk.SearchEntry()
+        self._search_entry.set_placeholder_text("Search installed apps…")
+        self._search_entry.set_margin_bottom(8)
+        self._search_entry.connect("search-changed", self._on_search_changed)
+        self._search_entry.connect("stop-search", lambda _: self._clear_search())
+        root.append(self._search_entry)
 
         # Apps list container
         self._apps_list_box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=4)
@@ -503,8 +515,25 @@ class AppInstallerWindow(Gtk.ApplicationWindow):
             child = nxt
 
         apps = app_registry.all_apps()
+
+        # Apply search filter
+        query = self._search_query
+        if query:
+            apps = [
+                a for a in apps
+                if query in a.get("name", "").lower()
+                or query in a.get("file_type", "").lower()
+                or query in a.get("version", "").lower()
+            ]
+
         if not apps:
-            self._apps_list_box.append(self._empty_label)
+            if query:
+                no_results = Gtk.Label(label=f'No results for "{self._search_entry.get_text().strip()}"')
+            else:
+                no_results = self._empty_label
+            no_results.add_css_class("dim-label")
+            no_results.set_margin_top(8)
+            self._apps_list_box.append(no_results)
             return
 
         for entry in apps:
@@ -513,20 +542,17 @@ class AppInstallerWindow(Gtk.ApplicationWindow):
             self._apps_list_box.append(row)
             self._apps_list_box.append(separator)
 
+    def _on_search_changed(self, entry):
+        self._search_query = entry.get_text().strip().lower()
+        self._refresh_app_list()
+
+    def _clear_search(self):
+        self._search_entry.set_text("")
+        self._search_query = ""
+        self._refresh_app_list()
+
     def _on_remove_app(self, entry: dict):
-        dlg = Gtk.MessageDialog(
-            transient_for=self,
-            modal=True,
-            message_type=Gtk.MessageType.QUESTION,
-            buttons=Gtk.ButtonsType.NONE,
-            text=f"Remove {entry.get('name', 'this app')}?",
-        )
-        dlg.format_secondary_text(
-            "This will remove the application file, desktop entry, and icon."
-        )
-        dlg.add_button("Cancel", Gtk.ResponseType.CANCEL)
-        remove_btn = dlg.add_button("Remove", Gtk.ResponseType.OK)
-        remove_btn.add_css_class("destructive-action")
+        dlg = ConfirmRemoveDialog(self, name=entry.get("name", ""))
 
         def _on_response(d, response):
             d.destroy()
